@@ -12,3 +12,6 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const f=new Form
 const data=new Date(f.get('data')+'T12:00').toLocaleDateString('pt-BR');
 const msg=`Olá! Sou ${f.get('nome')}. Quero um orçamento do Beach 53 para ${f.get('tipo').toLowerCase()} no dia ${data}${f.get('convidados')?`, para cerca de ${f.get('convidados')} convidados`:''}.`;
 open('https://wa.me/5521974997913?text='+encodeURIComponent(msg),'_blank','noopener')};
+
+const flutuante=document.querySelector('.float');
+new IntersectionObserver(es=>es.forEach(en=>flutuante.classList.toggle('oculto',en.isIntersecting)),{threshold:.12}).observe(document.getElementById('orcamento'));
