@@ -1,0 +1,49 @@
+name: Extrair zip do site
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "beach-53-eventos-github-pages.zip"
+      - ".github/workflows/extrair-zip.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair arquivos do zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/site-extraido
+          mkdir -p /tmp/site-extraido
+          unzip -q -o beach-53-eventos-github-pages.zip -d /tmp/site-extraido
+          rm -rf /tmp/site-extraido/__MACOSX
+          find /tmp/site-extraido -name .DS_Store -delete
+          site_dir=/tmp/site-extraido
+          if [ ! -f "$site_dir/index.html" ]; then
+            index_path=$(find "$site_dir" -maxdepth 3 -name index.html -print | sort | head -n 1)
+            if [ -n "$index_path" ]; then
+              site_dir=$(dirname "$index_path")
+            fi
+          fi
+          echo "Pasta do site: $site_dir"
+          find "$site_dir" -maxdepth 2 -print
+          rsync -a --exclude .git/ --exclude .github/ "$site_dir"/ ./
+          touch .nojekyll
+      - name: Publicar arquivos extraidos
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao."
+          else
+            git commit -m "Extrair arquivos do site para GitHub Pages"
+            git push
+          fi
