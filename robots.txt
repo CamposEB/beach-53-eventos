@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://camposeb.github.io/beach-53-eventos/sitemap.xml
