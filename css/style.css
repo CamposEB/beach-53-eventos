@@ -46,4 +46,10 @@ form{background:#fff;color:#12312b;border-radius:22px;padding:28px;display:grid;
 #lightbox img{max-height:86svh}
 body:has(#lightbox:not([hidden])) .float{display:none!important}
 
-.valores article{background:#f4faf8;border:1px solid #d7e8e2}.valores h3{color:#064e42}.valores .preco{font-size:2rem;font-weight:800;color:#064e42;margin:6px 0}
+#valores .cards{grid-template-columns:repeat(3,1fr)}
+#valores article{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:28px}
+#valores h3{color:#ffd166;font-size:1.15rem;margin:0 0 10px}
+#valores .preco{font-size:2.6rem;font-weight:800;color:#fff;margin:4px 0 12px;line-height:1}
+#valores article p{color:#e8f3ef;font-size:1.05rem;line-height:1.55}
+#valores .nota-clara{color:#cfe5dc;margin-top:22px}
+@media(max-width:760px){#valores .cards{grid-template-columns:1fr}#valores .preco{font-size:2.3rem}}
