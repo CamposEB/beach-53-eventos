@@ -45,3 +45,5 @@ form{background:#fff;color:#12312b;border-radius:22px;padding:28px;display:grid;
 }
 #lightbox img{max-height:86svh}
 body:has(#lightbox:not([hidden])) .float{display:none!important}
+
+.valores article{background:#f4faf8;border:1px solid #d7e8e2}.valores h3{color:#064e42}.valores .preco{font-size:2rem;font-weight:800;color:#064e42;margin:6px 0}

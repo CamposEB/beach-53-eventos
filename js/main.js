@@ -21,7 +21,7 @@ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)mostrar(atual+(dx<0?1:-1))},{p
 const d=document.querySelector('input[name=data]');d.min=new Date().toISOString().slice(0,10);
 document.getElementById('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 const data=new Date(f.get('data')+'T12:00').toLocaleDateString('pt-BR');
-const msg=`Olá! Sou ${f.get('nome')}. Quero um orçamento do Beach 53 para ${f.get('tipo').toLowerCase()} no dia ${data}${f.get('convidados')?`, para cerca de ${f.get('convidados')} convidados`:''}.`;
+const msg=`Olá! Vim pelo site. Sou ${f.get('nome')}. Quero um orçamento do Beach 53 para ${f.get('tipo').toLowerCase()} no dia ${data}${f.get('convidados')?`, para cerca de ${f.get('convidados')} convidados`:''}.`;
 open('https://wa.me/5521974997913?text='+encodeURIComponent(msg),'_blank','noopener')};
 
 const flutuante=document.querySelector('.float');
